@@ -1,0 +1,59 @@
+- type: Backend
+  id: API-POST-SendVerificationCode
+  route: POST /api/auth/send-verification-code
+  description: 处理获取验证码请求，验证手机号格式并生成6位验证码。
+  input:
+    type: JSON
+    body:
+      phoneNumber: string
+  output:
+    success:
+      statusCode: 200
+      body: { message: "验证码已发送", countdown: 60 }
+    error:
+      - statusCode: 400
+        body: { error: "请输入正确的手机号码" }
+      - statusCode: 429
+        body: { error: "请求过于频繁，请稍后再试" }
+  dependencies:
+    - DB-StoreVerificationCode
+  acceptanceCriteria:
+    - 手机号格式正确时生成6位验证码并存储到数据库。
+    - 验证码在控制台打印（开发环境）。
+    - 返回60秒倒计时信息。
+    - 手机号格式错误时返回400错误。
+  changeLog:
+    - date: "2025-01-13"
+      description: "初始创建。"
+
+- type: Backend
+  id: API-POST-Login
+  route: POST /api/auth/login
+  description: 处理用户登录请求，验证手机号注册状态和验证码正确性。
+  input:
+    type: JSON
+    body:
+      phoneNumber: string
+      verificationCode: string
+  output:
+    success:
+      statusCode: 200
+      body: { message: "登录成功", token: "jwt", userId: "uuid" }
+    error:
+      - statusCode: 400
+        body: { error: "验证码错误" }
+      - statusCode: 404
+        body: { error: "该手机号未注册，请先完成注册" }
+      - statusCode: 401
+        body: { error: "验证码已过期" }
+  dependencies:
+    - DB-FindUserByPhone
+    - DB-VerifyCode
+  acceptanceCriteria:
+    - 手机号未注册时返回404错误。
+    - 验证码错误时返回400错误。
+    - 验证码过期时返回401错误。
+    - 验证成功时返回登录令牌和用户信息。
+  changeLog:
+    - date: "2025-01-13"
+      description: "初始创建。"

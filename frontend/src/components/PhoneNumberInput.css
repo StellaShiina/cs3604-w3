@@ -1,0 +1,84 @@
+.phone-input-wrapper {
+  width: 100%;
+}
+
+.phone-input-container {
+  display: flex;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.phone-input-container:focus-within {
+  border-color: #ff6900;
+  box-shadow: 0 0 0 2px rgba(255, 105, 0, 0.1);
+}
+
+.phone-input-container.error {
+  border-color: #ff4d4f;
+}
+
+.country-code {
+  background: #f5f5f5;
+  border: none;
+  padding: 12px 12px;
+  font-size: 14px;
+  color: #666;
+  cursor: pointer;
+  outline: none;
+  border-right: 1px solid #d9d9d9;
+}
+
+.country-code:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.phone-input {
+  flex: 1;
+  border: none;
+  padding: 12px 16px;
+  font-size: 14px;
+  outline: none;
+  background: white;
+  transition: background-color 0.3s ease;
+}
+
+.phone-input::placeholder {
+  color: #bfbfbf;
+}
+
+.phone-input:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+  color: #999;
+}
+
+.phone-input.error {
+  background: #fff2f0;
+}
+
+.phone-input.valid {
+  background: #f6ffed;
+}
+
+.error-text {
+  color: #ff4d4f;
+  font-size: 12px;
+  margin-top: 4px;
+  padding-left: 4px;
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+  .country-code {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+  
+  .phone-input {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
