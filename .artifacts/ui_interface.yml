@@ -1,0 +1,169 @@
+# 前端UI接口设计
+# 用于用户登录功能的UI组件接口
+
+- type: Frontend
+  id: UI-LoginPage
+  description: 用户登录页面，包含完整的登录流程界面
+  properties:
+    - name: onLoginSuccess
+      type: function
+      description: "登录成功后的回调函数，接收用户信息和token"
+    - name: onNavigateToRegister
+      type: function
+      description: "导航到注册页面的回调函数"
+  state:
+    - phoneNumber
+    - verificationCode
+    - error
+    - isLoading
+    - countdown
+    - canSendCode
+  dependencies:
+    - UI-PhoneInput
+    - UI-VerificationCodeInput
+    - UI-LoginButton
+    - UI-GetCodeButton
+  acceptanceCriteria:
+    - 页面应包含手机号输入框、验证码输入框、获取验证码按钮和登录按钮
+    - 应显示适当的错误提示信息
+    - 登录过程中应显示加载状态
+    - 成功登录后应调用onLoginSuccess回调并跳转到首页
+  changeLog:
+    - date: "2025-10-13"
+      description: "初始创建，用于用户登录界面。"
+
+- type: Frontend
+  id: UI-PhoneInput
+  description: 手机号输入组件，包含格式验证
+  properties:
+    - name: value
+      type: string
+      description: "当前手机号值"
+    - name: onChange
+      type: function
+      description: "手机号变化时的回调函数"
+    - name: onValidation
+      type: function
+      description: "验证结果回调函数"
+    - name: disabled
+      type: boolean
+      description: "是否禁用输入框"
+  state:
+    - isValid
+    - errorMessage
+  dependencies:
+    - none
+  acceptanceCriteria:
+    - 应实时验证手机号格式（11位数字）
+    - 格式错误时应显示"请输入正确的手机号码"
+    - 应支持禁用状态
+    - 输入框应有合适的占位符文本
+  changeLog:
+    - date: "2025-10-13"
+      description: "初始创建，用于手机号输入和验证。"
+
+- type: Frontend
+  id: UI-VerificationCodeInput
+  description: 验证码输入组件
+  properties:
+    - name: value
+      type: string
+      description: "当前验证码值"
+    - name: onChange
+      type: function
+      description: "验证码变化时的回调函数"
+    - name: disabled
+      type: boolean
+      description: "是否禁用输入框"
+    - name: maxLength
+      type: number
+      description: "最大输入长度，默认为6"
+  state:
+    - none
+  dependencies:
+    - none
+  acceptanceCriteria:
+    - 应限制输入长度为6位数字
+    - 应支持禁用状态
+    - 输入框应有合适的占位符文本"请输入验证码"
+  changeLog:
+    - date: "2025-10-13"
+      description: "初始创建，用于验证码输入。"
+
+- type: Frontend
+  id: UI-GetCodeButton
+  description: 获取验证码按钮组件，包含倒计时功能
+  properties:
+    - name: phoneNumber
+      type: string
+      description: "要发送验证码的手机号"
+    - name: onSendCode
+      type: function
+      description: "发送验证码的回调函数"
+    - name: disabled
+      type: boolean
+      description: "是否禁用按钮"
+  state:
+    - countdown
+    - isSending
+    - canSend
+  dependencies:
+    - API-POST-SendVerificationCode
+  acceptanceCriteria:
+    - 点击后应调用发送验证码API
+    - 发送成功后进入60秒倒计时，期间按钮不可点击
+    - 倒计时期间显示剩余秒数
+    - 倒计时结束后恢复可点击状态
+    - 发送过程中应显示加载状态
+  changeLog:
+    - date: "2025-10-13"
+      description: "初始创建，用于获取验证码功能。"
+
+- type: Frontend
+  id: UI-LoginButton
+  description: 登录按钮组件
+  properties:
+    - name: phoneNumber
+      type: string
+      description: "登录用的手机号"
+    - name: verificationCode
+      type: string
+      description: "登录用的验证码"
+    - name: onLogin
+      type: function
+      description: "登录回调函数"
+    - name: disabled
+      type: boolean
+      description: "是否禁用按钮"
+  state:
+    - isLoading
+  dependencies:
+    - API-POST-Login
+  acceptanceCriteria:
+    - 点击后应调用登录API
+    - 登录过程中应显示加载状态且按钮不可点击
+    - 应验证手机号和验证码不为空
+    - 登录成功后调用onLogin回调
+    - 登录失败时显示相应错误信息
+  changeLog:
+    - date: "2025-10-13"
+      description: "初始创建，用于用户登录提交。"
+
+- type: Frontend
+  id: UI-LoginEntryButton
+  description: 首页"亲，请登录"按钮组件
+  properties:
+    - name: onNavigateToLogin
+      type: function
+      description: "导航到登录页面的回调函数"
+  state:
+    - none
+  dependencies:
+    - none
+  acceptanceCriteria:
+    - 显示文本"亲，请登录"
+    - 点击后应调用onNavigateToLogin回调
+    - 应有合适的样式和交互效果
+  changeLog:
+    - date: "2025-10-13"
+      description: "初始创建，用于首页登录入口。"

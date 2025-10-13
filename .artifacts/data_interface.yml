@@ -1,0 +1,53 @@
+# 数据库操作接口设计
+# 用于用户登录功能的数据库接口
+
+- type: Database
+  id: DB-FindUserByPhone
+  description: 根据手机号查询用户是否已注册
+  dependencies:
+    - none
+  acceptanceCriteria:
+    - 根据提供的手机号在users表中查询用户记录
+    - 如果用户存在，返回用户信息
+    - 如果用户不存在，返回空结果
+  changeLog:
+    - date: "2025-10-13"
+      description: "初始创建，用于登录时验证用户是否已注册。"
+
+- type: Database
+  id: DB-SaveVerificationCode
+  description: 保存手机号对应的验证码到数据库
+  dependencies:
+    - none
+  acceptanceCriteria:
+    - 将手机号、验证码和过期时间保存到verification_codes表
+    - 验证码有效期为60秒
+    - 如果该手机号已有未过期的验证码，应更新为新的验证码
+  changeLog:
+    - date: "2025-10-13"
+      description: "初始创建，用于存储获取的验证码。"
+
+- type: Database
+  id: DB-VerifyCode
+  description: 验证手机号对应的验证码是否正确且未过期
+  dependencies:
+    - none
+  acceptanceCriteria:
+    - 根据手机号和验证码查询verification_codes表
+    - 验证验证码是否匹配且未过期
+    - 验证成功后应删除或标记该验证码为已使用
+  changeLog:
+    - date: "2025-10-13"
+      description: "初始创建，用于登录时验证验证码。"
+
+- type: Database
+  id: DB-CleanExpiredCodes
+  description: 清理过期的验证码记录
+  dependencies:
+    - none
+  acceptanceCriteria:
+    - 删除verification_codes表中所有已过期的验证码记录
+    - 可定期执行以保持数据库整洁
+  changeLog:
+    - date: "2025-10-13"
+      description: "初始创建，用于维护验证码表的数据整洁。"
