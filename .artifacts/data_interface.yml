@@ -1,0 +1,54 @@
+# 数据库操作接口库
+# 用于淘贝应用的用户登录和注册功能
+
+- type: Database
+  id: DB-FindUserByPhone
+  description: 根据手机号查找用户记录，用于验证用户是否已注册。
+  dependencies:
+    - none
+  acceptanceCriteria:
+    - 输入有效手机号时，返回对应的用户记录或null。
+    - 查询操作不应修改任何数据。
+    - 查询结果应包含用户ID、手机号、创建时间等基本信息。
+  changeLog:
+    - date: "2025-10-19"
+      description: "初始创建。"
+
+- type: Database
+  id: DB-CreateUser
+  description: 在数据库中创建一个新的用户记录。
+  dependencies:
+    - none
+  acceptanceCriteria:
+    - 成功执行后，users表中会增加一条新记录。
+    - 如果手机号已存在，操作应失败并抛出唯一性约束错误。
+    - 新用户记录应包含唯一的用户ID、手机号、创建时间等字段。
+  changeLog:
+    - date: "2025-10-19"
+      description: "初始创建。"
+
+- type: Database
+  id: DB-SaveVerificationCode
+  description: 保存验证码到数据库，包含手机号、验证码和过期时间。
+  dependencies:
+    - none
+  acceptanceCriteria:
+    - 成功保存验证码记录，有效期为60秒。
+    - 如果同一手机号已有未过期的验证码，应更新现有记录。
+    - 验证码应为6位数字。
+  changeLog:
+    - date: "2025-10-19"
+      description: "初始创建。"
+
+- type: Database
+  id: DB-VerifyCode
+  description: 验证手机号对应的验证码是否正确且未过期。
+  dependencies:
+    - none
+  acceptanceCriteria:
+    - 验证码正确且未过期时返回true。
+    - 验证码错误或已过期时返回false。
+    - 验证成功后应删除或标记验证码为已使用。
+  changeLog:
+    - date: "2025-10-19"
+      description: "初始创建。"

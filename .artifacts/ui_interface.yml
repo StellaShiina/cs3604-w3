@@ -1,0 +1,127 @@
+# 前端UI接口库
+# 用于淘贝应用的用户登录和注册功能
+
+- type: Frontend
+  id: UI-LoginForm
+  description: 用户登录表单组件，处理用户登录流程。
+  properties:
+    - name: onLoginSuccess
+      type: function
+      description: "登录成功后的回调函数，接收用户信息和token。"
+    - name: onNavigateToRegister
+      type: function
+      description: "导航到注册页面的回调函数。"
+  state:
+    - phoneNumber
+    - verificationCode
+    - error
+    - isLoading
+    - countdown
+    - canSendCode
+  dependencies:
+    - API-POST-SendVerificationCode
+    - API-POST-Login
+  acceptanceCriteria:
+    - 组件应渲染手机号输入框、验证码输入框、获取验证码按钮和登录按钮。
+    - 手机号格式验证失败时显示错误提示。
+    - 获取验证码按钮点击后进入60秒倒计时状态。
+    - 登录失败时显示相应错误信息。
+    - 登录成功时调用onLoginSuccess回调并跳转到首页。
+    - 未注册用户提示注册并提供注册入口。
+  changeLog:
+    - date: "2025-10-19"
+      description: "初始创建。"
+
+- type: Frontend
+  id: UI-RegisterForm
+  description: 用户注册表单组件，处理用户注册流程。
+  properties:
+    - name: onRegisterSuccess
+      type: function
+      description: "注册成功后的回调函数，接收用户信息和token。"
+    - name: onNavigateToLogin
+      type: function
+      description: "导航到登录页面的回调函数。"
+  state:
+    - phoneNumber
+    - verificationCode
+    - agreeToTerms
+    - error
+    - isLoading
+    - countdown
+    - canSendCode
+  dependencies:
+    - API-POST-SendVerificationCode
+    - API-POST-Register
+  acceptanceCriteria:
+    - 组件应渲染手机号输入框、验证码输入框、获取验证码按钮、用户协议勾选框和注册按钮。
+    - 手机号格式验证失败时显示错误提示。
+    - 获取验证码按钮点击后进入60秒倒计时状态。
+    - 未勾选用户协议时注册按钮应为禁用状态。
+    - 勾选用户协议后注册按钮变为可用状态。
+    - 注册失败时显示相应错误信息。
+    - 注册成功时调用onRegisterSuccess回调并跳转到首页。
+    - 已注册用户直接登录并跳转到首页。
+  changeLog:
+    - date: "2025-10-19"
+      description: "初始创建。"
+
+- type: Frontend
+  id: UI-HomePage
+  description: 应用首页组件，包含登录和注册入口。
+  properties:
+    - name: user
+      type: object
+      description: "当前登录用户信息，未登录时为null。"
+    - name: onNavigateToLogin
+      type: function
+      description: "导航到登录页面的回调函数。"
+    - name: onNavigateToRegister
+      type: function
+      description: "导航到注册页面的回调函数。"
+  state:
+    - isLoggedIn
+  dependencies:
+    - none
+  acceptanceCriteria:
+    - 未登录状态下显示"亲，请登录"和"免费注册"按钮。
+    - 已登录状态下显示用户信息和相关功能。
+    - 点击"亲，请登录"按钮导航到登录页面。
+    - 点击"免费注册"按钮导航到注册页面。
+    - 登录成功后自动更新页面状态。
+  changeLog:
+    - date: "2025-10-19"
+      description: "初始创建。"
+
+- type: Frontend
+  id: UI-VerificationCodeInput
+  description: 验证码输入组件，可复用于登录和注册页面。
+  properties:
+    - name: phoneNumber
+      type: string
+      description: "手机号，用于发送验证码。"
+    - name: onCodeChange
+      type: function
+      description: "验证码变化时的回调函数。"
+    - name: onSendCode
+      type: function
+      description: "发送验证码的回调函数。"
+    - name: disabled
+      type: boolean
+      description: "是否禁用输入框。"
+  state:
+    - verificationCode
+    - countdown
+    - canSendCode
+    - isLoading
+  dependencies:
+    - API-POST-SendVerificationCode
+  acceptanceCriteria:
+    - 组件应渲染验证码输入框和获取验证码按钮。
+    - 手机号为空或格式错误时获取验证码按钮应禁用。
+    - 点击获取验证码后按钮进入60秒倒计时状态。
+    - 倒计时期间按钮显示剩余秒数且不可点击。
+    - 验证码输入时实时调用onCodeChange回调。
+  changeLog:
+    - date: "2025-10-19"
+      description: "初始创建。"
