@@ -1,3 +1,13 @@
+:root {
+  --background-color: #ffffff;
+  --text-color: #000000;
+}
+
+[data-theme='dark'] {
+  --background-color: #000000;
+  --text-color: #ffffff;
+}
+
 /* 基础样式 */
 * {
   margin: 0;
@@ -7,8 +17,8 @@
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
-  color: #333;
+  background: var(--background-color);
+  color: var(--text-color);
   min-height: 100vh;
 }
 
@@ -28,8 +38,14 @@ body {
   margin-bottom: 30px;
 }
 
-.home-page h1 {
-  color: white;
+.theme-switcher {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+h1 {
+  color: var(--text-color);
   font-size: 32px;
   font-weight: bold;
   margin-bottom: 30px;

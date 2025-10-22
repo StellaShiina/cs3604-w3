@@ -33,6 +33,25 @@
       description: "初始创建。"
 
 - type: Frontend
+  id: UI-ThemeSwitcher
+  description: 一个用于切换亮色、暗色和系统默认主题的组件。
+  properties: []
+  state:
+    - currentTheme # 'light', 'dark', or 'system'
+  dependencies:
+    - none
+  acceptanceCriteria:
+    - 组件应提供切换“亮色”、“暗色”、“跟随系统”三个选项。
+    - 默认选项为“跟随系统”。
+    - 切换主题后，应用的主题应立即生效（例如，通过切换CSS变量或类）。
+    - 用户的选择应被持久化存储到 localStorage 中。
+    - 再次访问时，应加载用户上次存储的主题偏好。
+    - 在暗色模式下，应确保字体颜色为亮色，以保证可读性。
+  changeLog:
+    - date: "2025-10-20"
+      description: "初始创建，用于实现亮暗模式切换功能。"
+
+- type: Frontend
   id: UI-RegisterForm
   description: 用户注册表单组件，处理用户注册流程。
   properties:
